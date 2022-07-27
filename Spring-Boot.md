@@ -9,8 +9,11 @@
      <details>
        <summary>For example</summary>
            
-      * if `spring-webmvc` is on the classpath, this annotation flags the application as a web application and activates key behaviors, such as setting up a DispatcherServlet.
+       This annotation tells Spring Boot to “guess” how you want to configure Spring, based on the jar dependencies that you have added.
+ 
+      * if `spring-boot-starter-web` is on the classpath, this annotation flags/assumes the application as a web application and activates key behaviors(added Tomcat and Spring MVC[DispatcherServlet]).
       * if `HSQLDB` is on your classpath, and you have not manually configured any database connection beans, then Spring Boot auto-configures an in-memory database.
+      * Spring Boot can auto-configure embedded [H2](https://www.h2database.com/), [HSQL](http://hsqldb.org/), and [Derby](https://db.apache.org/derby/) databases. You need not provide any connection URLs. You need only include a build dependency to the embedded database that you want to use. If there are multiple embedded databases on the classpath, set the spring.datasource.embedded-database-connection configuration property to control which one is used. Setting the property to none disables auto-configuration of an embedded database.
 
      </details>
 
