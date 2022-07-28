@@ -79,6 +79,10 @@ The Mockito library enables mock creation, verification and stubbing.
 
 #### [Spring Boot Testing](https://docs.spring.io/spring-boot/docs/1.5.2.RELEASE/reference/html/boot-features-testing.html) <sup>[`1.5.2`](https://docs.spring.io/spring-boot/docs/1.5.2.RELEASE/reference/html/boot-features-testing.html), [2.7.1](https://docs.spring.io/spring-boot/docs/2.7.1/reference/html/)</sup>
 
+#### [Testing Spring Boot Applications](https://docs.spring.io/spring-boot/docs/2.7.1/reference/html/features.html#features.testing.spring-boot-applications)
+
+> `@SpringBootTest with webEnvironment = WebEnvironment.RANDOM_PORT` will also start the management server on a separate random port if your application uses a different port for the management server.
+
 ```java
 @RunWith(SpringRunner.class) /*(OR)*/ @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
