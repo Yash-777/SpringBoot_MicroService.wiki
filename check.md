@@ -1,7 +1,17 @@
 
 > @MockBean cannot be used to mock the behavior of a bean that is exercised during application context refresh. By the time the test is executed, the application context refresh has completed and it is too late to configure the mocked behavior. We recommend using a @Bean method to create and configure the mock in this situation.
 
-Use [Spring Data Repositories](https://docs.spring.io/spring-boot/docs/2.7.1/reference/html/howto.html#howto.data-access.spring-data-repositories)
+#### [Database Initialization](https://docs.spring.io/spring-boot/docs/2.7.1/reference/html/howto.html#howto.data-initialization)
+
+An SQL database can be initialized in different ways depending on what your stack is. Of course, you can also do it manually, provided the database is a separate process. `It is recommended to use a single mechanism for schema generation`.
+
+Initialize a Database Using JPA: JPA has features for DDL generation, and these can be set up to run on startup against the database. This is controlled through two external properties:
+
+ * `spring.jpa.generate-ddl` (boolean) switches the feature on and off and is vendor independent.
+ * `spring.jpa.hibernate.ddl-auto` (enum) is a Hibernate feature that controls the behavior in a more fine-grained way. This feature is described in more detail later in this guide.
+
+
+#### Use [Spring Data Repositories](https://docs.spring.io/spring-boot/docs/2.7.1/reference/html/howto.html#howto.data-access.spring-data-repositories)
 
 Spring Data can create implementations of @Repository interfaces of various flavors. Spring Boot handles all of that for you, as long as those @Repositories are included in the same package (or a sub-package) of your @EnableAutoConfiguration class.
 
@@ -26,7 +36,17 @@ public class MyApplication {
 
 Hibernate uses [two different naming strategies](https://docs.jboss.org/hibernate/orm/5.4/userguide/html_single/Hibernate_User_Guide.html#naming) to map names from the object model to the corresponding database names. The fully qualified class name of the physical and the implicit strategy implementations can be configured by setting the spring.jpa.hibernate.naming.physical-strategy and spring.jpa.hibernate.naming.implicit-strategy properties, respectively. Alternatively, if ImplicitNamingStrategy or PhysicalNamingStrategy beans are available in the application context, Hibernate will be automatically configured to use them.
 
-By default, Spring Boot configures the physical naming strategy with CamelCaseToUnderscoresNamingStrategy. Using this strategy, all dots are replaced by underscores and camel casing is replaced by underscores as well. Additionally, by default, all table names are generated in lower case. For example, a TelephoneNumber entity is mapped to the telephone_number table. If your schema requires mixed-case identifiers,
+By default, Spring Boot configures the physical naming strategy with CamelCaseToUnderscoresNamingStrategy. Using this strategy, all dots are replaced by underscores and camel casing is replaced by underscores as well. Additionally, by default, all table names are generated in lower case. For example, a `TelephoneNumber` entity is mapped to the `telephone_number` table. If your schema requires mixed-case identifiers,
+
+If you prefer to use **Hibernate 5’s** default instead, set the following property:
+
+```properties
+spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+```
+
+-----
+
+#### Using Multiple EntityManagerFactories
 
 
 -----
