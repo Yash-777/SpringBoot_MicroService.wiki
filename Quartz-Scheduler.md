@@ -1,0 +1,70 @@
+#### [Quartz Scheduler]() ![](http://www.quartz-scheduler.org/images/logo-quartz-scheduler.png)
+
+
+ 1. [SimpleTrigger](http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/tutorial-lesson-05.html)
+
+SimpleTrigger should meet your scheduling needs if you need to have a job execute exactly once at a specific moment in time, or at a specific moment in time followed by repeats at a specific interval. For example, if you want the trigger to fire at exactly 11:23:54 AM on January 13, 2015, or if you want it to fire at that time, and then fire five more times, every ten seconds.
+
+**JobName**: 
+JobName must be unique for every scheduled thread.
+ * if not exception: `org.quartz.ObjectAlreadyExistsException`: Unable to store Job : 'DEFAULT.JobImplName', because one already exists with this identification.
+ * As using multiple names we can trigger the same JobClazz with different JobDataMap at different Triggering time frames.
+
+-----
+
+#### [Cron Trigger](http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html)
+
+Spring Cron expression must consist of 6 fields: if provided more than 6 fields then it leads to error:
+```
+java.lang.IllegalArgumentException: Cron expression must consist of 6 fields (found 5 in "*/10 * * * *")
+java.lang.IllegalArgumentException: Cron expression must consist of 6 fields (found 7 in "0 * * 1/1 * ? *")
+```
+
+A cron expression is a string comprised of 6 or 7 fields separated by white space. Fields can contain any of the allowed values, along with various combinations of the allowed special characters for that field. The fields are as follows:
+
+Field Name | Mandatory | Allowed Values | Allowed Special Characters
+-- | -- | -- | --
+Seconds | YES | 0-59 | , - * /
+Minutes | YES | 0-59 | , - * /
+Hours | YES | 0-23 | , - * /
+Day of month | YES | 1-31 | , - * ? / L W
+Month | YES | 1-12 or JAN-DEC | , - * /
+Day of week | YES | 1-7 or SUN-SAT | , - * ? / L #
+Year | NO | empty, 1970-2099 | , - * /
+
+So cron expressions can be as simple as this:<span> </span><tt style="box-sizing: border-box;">* * * * ? *</tt>
+or more complex, like this:<span> </span><tt style="box-sizing: border-box;">0/5 14,18,3-39,52 * ? JAN,MAR,SEP MON-FRI 2002-2010</tt>
+
+
+> [org.springframework.scheduling.support](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/support/package-summary.html) CronExpression
+
+Parse the given [crontab expression](https://www.manpagez.com/man/5/crontab/) string into a CronExpression. The string has six single space-separated time and date fields:
+```
+ ┌───────────── second (0-59)
+ │ ┌───────────── minute (0 - 59)
+ │ │ ┌───────────── hour (0 - 23)
+ │ │ │ ┌───────────── day of the month (1 - 31)
+ │ │ │ │ ┌───────────── month (1 - 12) (or JAN-DEC)
+ │ │ │ │ │ ┌───────────── day of the week (0 - 7)
+ │ │ │ │ │ │          (0 or 7 is Sunday, or MON-SUN)
+ │ │ │ │ │ │
+ * * * * * *
+```
+> `org.springframework.scheduling.support.CronSequenceGenerator`
+
+Date sequence generator for a [Crontab pattern](https://www.manpagez.com/man/5/crontab/), allowing clients to specify a pattern that the sequence matches.
+The pattern is a list of six single space-separated fields: representing second, minute, hour, day, month, weekday. Month and weekday names can be given as the first three letters of the English names.
+
+Example patterns:
+
+```
+"0 0 * * * *" = the top of every hour of every day.
+"*/10 * * * * *" = every ten seconds.
+"0 0 8-10 * * *" = 8, 9 and 10 o'clock of every day.
+"0 0 6,19 * * *" = 6:00 AM and 7:00 PM every day.
+"0 0/30 8-10 * * *" = 8:00, 8:30, 9:00, 9:30, 10:00 and 10:30 every day.
+"0 0 9-17 * * MON-FRI" = on the hour nine-to-five weekdays
+"0 0 0 25 12 ?" = every Christmas Day at midnight
+```
+
+----
