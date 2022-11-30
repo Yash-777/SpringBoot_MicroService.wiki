@@ -1,5 +1,23 @@
-#### [Quartz Scheduler]() ![](http://www.quartz-scheduler.org/images/logo-quartz-scheduler.png)
+#### [Quartz Scheduler]() ![](http://www.quartz-scheduler.org/images/logo-quartz-scheduler.png) <sup>Tutorials [2.4.0-SNAPSHOT](http://www.quartz-scheduler.org/documentation/2.4.0-SNAPSHOT/tutorials/index.html)</sup>
 
+#### [Interface Scheduler](https://www.quartz-scheduler.org/api/2.1.7/org/quartz/Scheduler.html)
+
+<i>This is the main interface of a Quartz Scheduler.</i>
+
+_A Scheduler maintains a registry of [JobDetail](https://www.quartz-scheduler.org/api/2.1.7/org/quartz/JobDetail.html)s and [Trigger](https://www.quartz-scheduler.org/api/2.1.7/org/quartz/Trigger.html)s. Once registered, the Scheduler is responsible for executing Job s when their associated Trigger s fire (when their scheduled time arrives)._
+
+_Scheduler instances are produced by a [SchedulerFactory](https://www.quartz-scheduler.org/api/2.1.7/org/quartz/SchedulerFactory.html). A scheduler that has already been created/initialized can be found and used through the same factory that produced it. **After a Scheduler has been created, it is in `"stand-by"` mode, and must have its start() method called before it will fire any Jobs**._
+
+_Job s are to be created by the 'client program', by defining a class that implements the [Job](https://www.quartz-scheduler.org/api/2.1.7/org/quartz/Job.html) interface. [JobDetail](https://www.quartz-scheduler.org/api/2.1.7/org/quartz/JobDetail.html) objects are then created (also by the client) to define a individual instances of the Job. JobDetail instances can then be registered with the Scheduler via the scheduleJob(JobDetail, Trigger) or addJob(JobDetail, boolean) method._
+
+_Trigger s can then be defined to fire individual Job instances based on given schedules. SimpleTrigger s are most useful for one-time firings, or firing at an exact moment in time, with N repeats with a given delay between them. CronTrigger s allow scheduling based on time of day, day of week, day of month, and month of year._
+
+_Job s and Trigger s have a name and group associated with them, which should uniquely identify them within a single [Scheduler](https://www.quartz-scheduler.org/api/2.1.7/org/quartz/Scheduler.html). The 'group' feature may be useful for creating logical groupings or categorizations of Jobs s and Triggerss. If you don't have need for assigning a group to a given Jobs of Triggers, then you can use the DEFAULT_GROUP constant defined on this interface._
+
+Stored Job s can also be 'manually' triggered through the use of the `triggerJob(String jobName, String jobGroup)` function.
+
+
+----
 
  1. [SimpleTrigger](http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/tutorial-lesson-05.html)
 
@@ -12,7 +30,16 @@ JobName must be unique for every scheduled thread.
 
 -----
 
+#### [JobDataMap](http://www.quartz-scheduler.org/documentation/2.4.0-SNAPSHOT/tutorials/tutorial-lesson-03.html#TutorialLesson3-JobDataMap)
+
+The JobDataMap can be used to hold any amount of (serializable) data objects which you wish to have made available to the job instance when it executes.
+
+
+-----
+
 #### [Cron Trigger](http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html)
+
+Cron expression generator by [Cronhub](https://crontab.cronhub.io/), [FreeFormatter](https://www.freeformatter.com/cron-expression-generator-quartz.html)
 
 Spring Cron expression must consist of 6 fields: if provided more than 6 fields then it leads to error:
 ```
