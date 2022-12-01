@@ -37,9 +37,34 @@ The JobDataMap can be used to hold any amount of (serializable) data objects whi
 
 -----
 
+#### [Job Stores](http://www.quartz-scheduler.org/documentation/2.4.0-SNAPSHOT/tutorials/tutorial-lesson-09.html)
+
+JobStore’s are responsible for keeping track of all the “work data” that you give to the scheduler: jobs, triggers, calendars, etc. Selecting the appropriate JobStore for your Quartz scheduler instance is an important step. 
+ 
+ * [RAMJobStore](http://www.quartz-scheduler.org/documentation/2.4.0-SNAPSHOT/tutorials/tutorial-lesson-09.html#TutorialLesson9-RAMJobStore)
+RAMJobStore is the simplest JobStore to use, it is also the most performant (in terms of CPU time). RAMJobStore gets its name in the obvious way: **it keeps all of its data in RAM**. This is why it’s lightning-fast, and also why it’s so simple to configure. **The drawback is that when your application ends (or crashes) all of the scheduling information is lost** - this means RAMJobStore cannot honor the setting of “non-volatility” on jobs and triggers. For some applications this is acceptable - or even the desired behavior, but for other applications, this may be disastrous.
+
+    To use RAMJobStore (and assuming you’re using StdSchedulerFactory) simply specify the class name org.quartz.simpl.RAMJobStore as the JobStore class property that you use to configure quartz:
+
+    Configuring Quartz to use RAMJobStore `org.quartz.jobStore.class = org.quartz.simpl.RAMJobStore`
+
+    There are no other settings you need to worry about.
+
+-----
+
 #### [Cron Trigger](http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html)
 
 Cron expression generator by [Cronhub](https://crontab.cronhub.io/), [FreeFormatter](https://www.freeformatter.com/cron-expression-generator-quartz.html)
+
+Cron-Expressions are used to configure instances of CronTrigger. Cron-Expressions are strings that are actually made up of seven sub-expressions, that describe individual details of the schedule. These sub-expression are separated with white-space, and represent:
+
+ 1. Seconds
+ 2. Minutes
+ 3. Hours
+ 4. Day-of-Month
+ 5. Month
+ 6. Day-of-Week
+ 7. Year (optional field)
 
 Spring Cron expression must consist of 6 fields: if provided more than 6 fields then it leads to error:
 ```
