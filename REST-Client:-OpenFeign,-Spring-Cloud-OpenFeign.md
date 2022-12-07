@@ -1,7 +1,7 @@
 
-Rest Clients:
-
 #### [Consuming a RESTful Web Service](https://spring.io/guides/gs/consuming-rest/)
+
+---
 
 #### [WebClient](https://www.baeldung.com/spring-5-webclient) - webflux
 
@@ -65,6 +65,15 @@ Conveniently, this integration adds support for Spring MVC annotations and provi
 
 Let's compare the Feign implementation found in the [Spring Cloud OpenFeign](https://www.baeldung.com/spring-cloud-openfeign) to one using Spring Cloud Netflix Feign.
 
+----
+
+#### [Declarative REST Client: Feign](https://cloud.spring.io/spring-cloud-netflix/multi/multi_spring-cloud-feign.html)
+
+**[Feign](https://github.com/Netflix/feign) is a declarative web service client. It makes writing web service clients easier.** To use Feign create an interface and annotate it. It has pluggable annotation support including Feign annotations and JAX-RS annotations. Feign also supports pluggable encoders and decoders. Spring Cloud adds support for Spring MVC annotations and for using the same HttpMessageConverters used by default in Spring Web. Spring Cloud integrates Ribbon and Eureka to provide a load balanced http client when using Feign.
+
+How to Include Feign
+To include Feign in your project use the starter with group `org.springframework.cloud` and artifact id `spring-cloud-starter-openfeign`. See the [Spring Cloud Project page](https://projects.spring.io/spring-cloud/) for details on setting up your build system with the current Spring Cloud Release Train.
+
 Dependencies `pom.xml`
 
 ```xml
@@ -91,30 +100,73 @@ As Spring cloud is not part of spring boot, As it is sub-project then add the Sp
 </dependencyManagement>
 ```
 
-
-----
-
-#### [Declarative REST Client: Feign](https://cloud.spring.io/spring-cloud-netflix/multi/multi_spring-cloud-feign.html)
-
-[Feign](https://github.com/Netflix/feign) is a declarative web service client. It makes writing web service clients easier. To use Feign create an interface and annotate it. It has pluggable annotation support including Feign annotations and JAX-RS annotations. Feign also supports pluggable encoders and decoders. Spring Cloud adds support for Spring MVC annotations and for using the same HttpMessageConverters used by default in Spring Web. Spring Cloud integrates Ribbon and Eureka to provide a load balanced http client when using Feign.
-
-How to Include Feign
-To include Feign in your project use the starter with group `org.springframework.cloud` and artifact id `spring-cloud-starter-openfeign`. See the [Spring Cloud Project page](https://projects.spring.io/spring-cloud/) for details on setting up your build system with the current Spring Cloud Release Train.
-
 Example spring boot app
 
 ```java
 @SpringBootApplication
 @EnableFeignClients
 public class Application {
-
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);
     }
+}
 
+@FeignClient("stores")
+public interface StoreClient {
+    @RequestMapping(method = RequestMethod.GET, value = "/stores")
+    List<Store> getStores();
+
+    @RequestMapping(method = RequestMethod.POST, value = "/stores/{storeId}", consumes = "application/json")
+    Store update(@PathVariable("storeId") Long storeId, Store store);
 }
 ```
 
+----
+
+#### [Feign Hystrix Fallbacks](https://cloud.spring.io/spring-cloud-static/spring-cloud-openfeign/2.2.0.RC2/reference/html/#spring-cloud-feign-hystrix-fallback)
+
+Hystrix supports the notion of a fallback: a default code path that is executed when they circuit is open or there is an error. To enable fallbacks for a given `@FeignClient` set the `fallback` attribute to the class name that implements the fallback. You also need to declare your implementation as a Spring bean.
+
+```java
+@FeignClient(name = "hello", fallback = HystrixClientFallback.class)
+protected interface HystrixClient {
+    @RequestMapping(method = RequestMethod.GET, value = "/hello")
+    Hello iFailSometimes();
+}
+
+static class HystrixClientFallback implements HystrixClient {
+    @Override
+    public Hello iFailSometimes() {
+        System.out.println("Fallback: Due to some error exicuted fallback method");
+        return new Hello("fallback");
+    }
+}
+```
+
+If one needs access to the cause that made the fallback trigger, one can use the `fallbackFactory` attribute inside `@FeignClient`.
+
+```java
+@FeignClient(name = "hello", fallbackFactory = HystrixClientFallbackFactory.class)
+protected interface HystrixClient {
+    @RequestMapping(method = RequestMethod.GET, value = "/hello")
+    Hello iFailSometimes();
+}
+
+@Component
+static class HystrixClientFallbackFactory implements FallbackFactory<HystrixClient> {
+    @Override
+    public HystrixClient create(Throwable cause) {
+        return new HystrixClient() {
+            @Override
+            public Hello iFailSometimes() {
+                return new Hello("fallback; reason was: " + cause.getMessage());
+            }
+        };
+    }
+}
+```
+
+-----
 
 URL's to Test with Fegin:
 
