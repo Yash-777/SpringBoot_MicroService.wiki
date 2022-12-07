@@ -2,6 +2,8 @@
 
 In the @FeignClient annotation the String value ("stores" above) is an arbitrary client name, which is used to create either a [Ribbon](https://github.com/Netflix/ribbon) load-balancer or [Spring Cloud LoadBalancer](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-commons/src/main/java/org/springframework/cloud/client/loadbalancer/reactive/ReactiveLoadBalancer.java).
 
+ * Youtube [Introducing Load Balancer in Microservices architecture | OpenFeign | Spring Boot | Spring Cloud #4](https://www.youtube.com/watch?v=SEPmPXoCIXk&ab_channel=SeleniumExpress)
+
 ----
 
 #### [Ribbon](https://cloud.spring.io/spring-cloud-netflix/multi/multi_spring-cloud-ribbon.html)
