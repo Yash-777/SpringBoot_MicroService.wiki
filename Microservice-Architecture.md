@@ -1,4 +1,17 @@
 
+
+#### Microservice architectures
+
+<details open>
+  <summary>Microservices diagram - Dark</summary>
+
+<img width="550px" src="https://spring.io/images/diagram-microservices-dark-4a2e5817aac093437f4f3b3a5be8be88.svg" alt="Microservices diagram">
+
+</details>
+
+> When setting the property **${spring.application.name}** do not prefix your app name with the reserved word `application-` to prevent issues resolving the correct property source.
+
+
 ----
 
 #### Spring Boot DevTools <sup>[docs.spring.io](https://docs.spring.io/spring-boot/docs/1.5.16.RELEASE/reference/html/using-boot-devtools.html), [javatpoint](https://www.javatpoint.com/spring-boot-devtools)</sup>
@@ -132,6 +145,10 @@ swagger for API documentation
 ------
 
 
+
+
+----
+
 #### [Spring Cloud Config](https://docs.spring.io/spring-cloud-config/docs/current/reference/html/)
 
 Spring Cloud Config provides server-side and client-side support for externalized configuration in a distributed system. With the Config Server, you have a central place to manage external properties for applications across all environments. The concepts on both client and server map identically to the Spring Environment and PropertySource abstractions, so they fit very well with Spring applications but can be used with any application running in any language. As an application moves through the deployment pipeline from dev to test and into production, you can manage the configuration between those environments and be certain that applications have everything they need to run when they migrate.
@@ -139,8 +156,26 @@ Spring Cloud Config provides server-side and client-side support for externalize
  * Config Server: Central management for configuration via Git, SVN, or HashiCorp Vault. [`@EnableConfigServer`]
  * Config Client: Client that connects to a Spring Cloud Config Server to fetch the application's configuration.
 
+
+#### External Git Configuration files for all the environments
+
+`application.yml`, `appication-dev.yml`, `application-qa.yml`, `application-uat.yml`
+
+```yml
+info:
+  description: Spring Cloud Samples
+  url: https://github.com/spring-cloud-samples/config-repo/blob/main/application.yml
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+```
+
+> If your application is running and their is a change in the `Git Configuration file` and you need those changes to be reflected in your application. use Actuator refresh: `http://localhost<Cloud-Server>:8888/actuator/refresh`. 
+
+
 #### [Spring Cloud Config Server](https://docs.spring.io/spring-cloud-config/docs/current/reference/html/#_spring_cloud_config_server)
-Spring Cloud Config Server provides an HTTP resource-based API for external configuration (name-value pairs or equivalent YAML content). The server is embeddable in a Spring Boot application, by using the @EnableConfigServer annotation. Consequently, the following application is a config server:
+Spring Cloud Config Server provides an HTTP resource-based API for external configuration (name-value pairs or equivalent YAML content). The server is embeddable in a Spring Boot application, by using the **`@EnableConfigServer`** annotation. Consequently, the following application is a config server:
 
 ConfigServer.java
 ```java
@@ -153,18 +188,59 @@ public class ConfigServer {
 }
 ```
 
-Like all Spring Boot applications, it runs on port 8080 by default, but you can switch it to the more conventional port 8888 in various ways. The easiest, which also sets a default configuration repository, is by launching it with **`spring.config.name=configserver`** (there is a configserver.yml in the Config Server jar). Another is to use your own application.properties, as shown in the following example:
+Like all Spring Boot applications, it runs on port 8080 by default, but you can switch it to the more conventional port 8888 in various ways.
+ 1. The easiest, which also sets a default configuration repository, is by launching it with **`spring.config.name=configserver`** (there is a configserver.yml in the Config Server jar).
+ 2. Another is to use `server.port= 8888` in `application.properties`.
+
+Spring Cloud Config Server pulls configuration for remote clients from various sources. The following example gets configuration from a git repository (which must be provided), as shown in the following example:
 
 application.properties
 ```properties
+#spring.config.name=configserver
 server.port= 8888
 #spring.cloud.config.server.git.uri= file://${user.home}/config-repo
 spring.cloud.config.server.git.uri= https://github.com/spring-cloud-samples/config-repo
 ```
 
+
+#### [Spring Cloud Config Client](https://docs.spring.io/spring-cloud-config/docs/current/reference/html/#_spring_cloud_config_client)
+
+A Spring Boot application can take immediate advantage of the Spring Config Server (or other external property sources provided by the application developer). It also picks up some additional useful features related to Environment change events.
+
+ * Spring Boot Config Data Import
+
+Spring Boot 2.4 introduced a new way to import configuration data via the `spring.config.import` property. This is now the default way to bind to Config Server.
+
+To optionally connect to config server set the following in application.properties:
+
+```properties
+spring.config.import=optional:configserver:
+```
+This will connect to the Config Server at the default location of "`http://localhost:8888`". Removing the `optional:` prefix will cause the Config Client to fail if it is unable to connect to Config Server. To change the location of Config Server either set `spring.cloud.config.uri` or add the url to the `spring.config.import` statement such as, `spring.config.import=optional:configserver:http://myhost:8888`. The location in the import property has precedence over the uri property.
+
+> A bootstrap file (properties or yaml) is not needed for the Spring Boot Config Data method of import via `spring.config.import`.
+
+The following configuration need to be added in all the microservices.
+```yml
+info:
+  description: Spring Cloud Samples
+  url: https://github.com/spring-cloud-samples/config-repo/blob/main/application.yml
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+      z1: http://localhost:8761/eureka/
+```
+
+```java
+@Component @ConfigurationProperties(prefix="eureka.client.serviceUrl")
+@lombook @Data
+class Properties {
+	String defaultZone, z1;
+}
+```
+
 ----
-
-
 
 
 
