@@ -103,3 +103,18 @@ public class FallBackMethodController {
     }
 }
 ```
+
+--------------
+
+#### Transitive Dependency <sup>[transitive-dependency-in-dbms](https://www.scaler.com/topics/transitive-dependency-in-dbms/)</sup>
+
+![image](https://user-images.githubusercontent.com/17373064/209571742-f7b482a1-4796-4f42-bf19-fc80dfb1aeaa.png)
+
+
+ * [Spring Boot Microservices - API development with Feign Client + Eureka + Spring Cloud Loadbalancer#9](https://www.youtube.com/watch?v=FnxXp1m1TTw&ab_channel=SeleniumExpress)
+
+------
+
+https://www.baeldung.com/java-executor-service-tutorial
+
+[ExecutorService](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/concurrent/ExecutorService.html) is a JDK API that simplifies running tasks in asynchronous mode. Generally speaking, ExecutorService automatically provides a pool of threads and an API for assigning tasks to it.
