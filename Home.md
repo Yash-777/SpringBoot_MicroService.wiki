@@ -1,4 +1,3 @@
-
 #### Spring Initializr <sup>[`github`](https://github.com/spring-io/initializr/), [Documentation](https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/), [new UI](https://spring.io/blog/2019/03/05/spring-initializr-new-ui)</sup>
 
 The quickest way to generate Spring Boot projects is through [start.spring.io](https://start.spring.io/). The site provides a curated list of dependencies that you can add to your application based on the selected Spring Boot version. You can also choose the language, build system(Gradle or Maven) and JVM version for the project
@@ -11,14 +10,14 @@ Use [start.spring.io](https://start.spring.io/) to create a “web” project. I
 <details>
   <summary>Spring Initializr - Light</summary>
 
-<img width="750px" src="https://spring.io/images/quick-img-1-12bfde9c5c280b1940d85dee3d81772d.png" alt="The Spring Initializr (start.spring.io) being asked to generate a simple Spring Boot ‘Web’ project. Hitting the ‘generate’ button will create an archive of a project which you can unpack and use to get started." title="The Spring Initializr (start.spring.io) being asked to generate a simple Spring Boot ‘Web’ project. Hitting the ‘generate’ button will create an archive of a project which you can unpack and use to get started.">
+<img width="750px" src="https://spring.io/img/extra/quickstart-1.png" alt="The Spring Initializr (start.spring.io) being asked to generate a simple Spring Boot ‘Web’ project. Hitting the ‘generate’ button will create an archive of a project which you can unpack and use to get started." title="The Spring Initializr (start.spring.io) being asked to generate a simple Spring Boot ‘Web’ project. Hitting the ‘generate’ button will create an archive of a project which you can unpack and use to get started.">
 
 </details>
 
 <details open>
   <summary>Spring Initializr - Dark</summary>
 
-<img width="750px" src="https://spring.io/images/quick-img-1-dark-fa196953fc04a4d6ab1133c05a622787.png" alt="The Spring Initializr (start.spring.io) being asked to generate a simple Spring Boot ‘Web’ project. Hitting the ‘generate’ button will create an archive of a project which you can unpack and use to get started." title="The Spring Initializr (start.spring.io) being asked to generate a simple Spring Boot ‘Web’ project. Hitting the ‘generate’ button will create an archive of a project which you can unpack and use to get started.">
+<img width="750px" src="https://spring.io/img/extra/quickstart-1-dark.png" alt="The Spring Initializr (start.spring.io) being asked to generate a simple Spring Boot ‘Web’ project. Hitting the ‘generate’ button will create an archive of a project which you can unpack and use to get started." title="The Spring Initializr (start.spring.io) being asked to generate a simple Spring Boot ‘Web’ project. Hitting the ‘generate’ button will create an archive of a project which you can unpack and use to get started.">
 
 </details>
 
@@ -35,20 +34,20 @@ Microservice architectures are the ‘new normal’. Building small, self-contai
  * Why build microservices?
      * Their small scale and relative isolation can lead to many additional benefits, such as easier maintenance, improved productivity, greater fault tolerance, better business alignment, and more.
 
-#### Microservice resilience with Spring Cloud
+#### Microservice resilience with Spring Cloud <sup>[spring microservices](https://spring.io/microservices)</sup>
 
 The distributed nature of microservices brings challenges. Spring helps you mitigate these. With several ready-to-run cloud patterns, [Spring Cloud](https://spring.io/cloud) can help with service discovery, load-balancing, circuit-breaking, distributed tracing, and monitoring. It can even act as an API gateway.
 
 <details>
   <summary>Microservices diagram - Light</summary>
 
-<img width="550px" src="https://spring.io/images/diagram-microservices-88e01c7d34c688cb49556435c130d352.svg" alt="Microservices diagram">
+<img width="550px" src="https://spring.io/img/extra/microservices-6.svg" alt="Microservices diagram">
 
 </details>
 
 <details open>
   <summary>Microservices diagram - Dark</summary>
 
-<img width="550px" src="https://spring.io/images/diagram-microservices-dark-4a2e5817aac093437f4f3b3a5be8be88.svg" alt="Microservices diagram">
+<img width="550px" src="https://spring.io/img/extra/microservices-6-dark.svg" alt="Microservices diagram">
 
 </details>
