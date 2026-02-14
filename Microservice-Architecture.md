@@ -1,11 +1,10 @@
 
-
 #### Microservice architectures
 
 <details open>
   <summary>Microservices diagram - Dark</summary>
 
-<img width="550px" src="https://spring.io/images/diagram-microservices-dark-4a2e5817aac093437f4f3b3a5be8be88.svg" alt="Microservices diagram">
+<img width="850" height="420" alt="image" src="https://github.com/user-attachments/assets/3e62d252-b636-4c2f-be8b-5a0ca374de5f" />
 
 </details>
 
